@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Tienda de Plantas - Inicio{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-content">
+    <span class="tag">Venta de Plantas</span>
+    <h1>Bienvenido a Plantarium</h1>
+    <p>Explora nuestro catálogo de plantas y llena tu hogar de verde. Regístrate o inicia sesión para comprar con carrito y guardar tus pedidos.</p>
+    <a class="primary-button" href="{{ url_for('catalogo') }}">Ver catálogo</a>
+  </div>
+  <div class="hero-card">
+    {% if current_user %}
+      <h2>Hola, {{ current_user.name }} 🌿</h2>
+      <p>Continúa en el catálogo o revisa tu carrito.</p>
+      <a class="secondary-button" href="{{ url_for('catalogo') }}">Ir al catálogo</a>
+    {% else %}
+      <h2>Inicia sesión</h2>
+      <form action="{{ url_for('login') }}" method="post">
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" name="email" placeholder="tu@correo.com" required />
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required />
+        <button type="submit">Entrar</button>
+      </form>
+      <p class="extra-text">¿Nuevo aquí? <a href="{{ url_for('register') }}">Crea una cuenta</a>.</p>
+    {% endif %}
+  </div>
+</section>
+<section class="features">
+  {% for planta in products %}
+  <article class="product-card">
+    <img src="{{ planta.image }}" alt="{{ planta.name }}" />
+    <div class="product-copy">
+      <h3>{{ planta.name }}</h3>
+      <p>{{ planta.description }}</p>
+      <strong>${{ "%.2f" | format(planta.price) }}</strong>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

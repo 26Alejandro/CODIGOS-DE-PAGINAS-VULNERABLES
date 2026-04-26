@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Catálogo de Plantas{% endblock %}
+{% block content %}
+<section class="page-header">
+  <h2>Catálogo de plantas</h2>
+  <p>Elige tus plantas favoritas y agrégalas al carrito para comprar.</p>
+</section>
+<section class="features">
+  {% for planta in products %}
+  <article class="product-card">
+    <img src="{{ planta.image }}" alt="{{ planta.name }}" />
+    <div class="product-copy">
+      <h3>{{ planta.name }}</h3>
+      <p>{{ planta.description }}</p>
+      <div class="product-row">
+        <strong>${{ "%.2f" | format(planta.price) }}</strong>
+        <form action="{{ url_for('agregar_al_carrito', product_id=planta.id) }}" method="post" class="add-cart-form">
+          <input type="number" name="quantity" value="1" min="1" class="quantity-input" />
+          <button class="button-primary" type="submit">Agregar</button>
+        </form>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

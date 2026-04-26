@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Mis compras{% endblock %}
+{% block content %}
+<section class="page-header">
+  <h2>Mis compras</h2>
+  <p>Historial de pedidos guardados en la base de datos.</p>
+</section>
+<section class="orders-card">
+  {% if orders %}
+    {% for entry in orders %}
+      <article class="order-item">
+        <h3>Pedido #{{ entry.order.id }}</h3>
+        <p>Fecha: {{ entry.order.created_at }} — Total: ${{ "%.2f" | format(entry.order.total) }}</p>
+        <ul>
+          {% for item in entry.items %}
+            <li>{{ item.quantity }} × {{ item.name }} — ${{ "%.2f" | format(item.price) }}</li>
+          {% endfor %}
+        </ul>
+      </article>
+    {% endfor %}
+  {% else %}
+    <p>No hay compras registradas todavía. Agrega productos al carrito y compra para guardar tu historial.</p>
+  {% endif %}
+</section>
+{% endblock %}

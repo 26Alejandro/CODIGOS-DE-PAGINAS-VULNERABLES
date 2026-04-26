@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Carrito de compras{% endblock %}
+{% block content %}
+<section class="page-header">
+  <h2>Tu carrito</h2>
+  <p>Revisa los productos y finaliza tu compra.</p>
+</section>
+<section class="cart-card">
+  {% if items %}
+    <form method="post">
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Planta</th>
+            <th>Cantidad</th>
+            <th>Precio</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+          <tr>
+            <td>{{ item.product.name }}</td>
+            <td>
+              <input type="number" name="qty_{{ item.product.id }}" value="{{ item.quantity }}" min="0" />
+            </td>
+            <td>${{ "%.2f" | format(item.product.price) }}</td>
+            <td>${{ "%.2f" | format(item.subtotal) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div class="cart-summary">
+        <strong>Total: ${{ "%.2f" | format(total) }}</strong>
+        <button class="button-secondary" type="submit">Actualizar carrito</button>
+      </div>
+    </form>
+    <form action="{{ url_for('checkout') }}" method="post">
+      <button class="button-primary" type="submit">Finalizar compra</button>
+    </form>
+  {% else %}
+    <p>El carrito está vacío. Visita el <a href="{{ url_for('catalogo') }}">catálogo</a> para agregar plantas.</p>
+  {% endif %}
+</section>
+{% endblock %}

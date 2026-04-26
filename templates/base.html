@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Tienda de Plantas{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="page-container header-inner">
+      <a class="logo" href="{{ url_for('index') }}">Plantarium</a>
+      <nav class="main-nav">
+        <a href="{{ url_for('catalogo') }}">Catálogo</a>
+        <a href="{{ url_for('carrito') }}">Carrito ({{ cart_count }})</a>
+        {% if current_user %}
+          <a href="{{ url_for('orders') }}">Mis compras</a>
+          <a href="{{ url_for('logout') }}">Salir</a>
+        {% else %}
+          <a href="{{ url_for('login') }}">Iniciar sesión</a>
+          <a href="{{ url_for('register') }}">Registro</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main class="page-container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flashes">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="page-container">
+      <p>Plantas, compras y carrito con base de datos SQLite.</p>
+    </div>
+  </footer>
+</body>
+</html>
